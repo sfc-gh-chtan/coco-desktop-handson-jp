@@ -24,19 +24,19 @@ CREATE OR REPLACE STAGE SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.FILE encryption = (type 
 -- Git連携のため、API統合を作成する
 CREATE OR REPLACE API INTEGRATION git_api_integration
   API_PROVIDER = git_https_api
-  API_ALLOWED_PREFIXES = ('https://github.com/snow-jp-handson-org/')
+  API_ALLOWED_PREFIXES = ('https://github.com/sfc-gh-chtan/')
   ENABLED = TRUE;
 
 -- GIT統合の作成
-CREATE OR REPLACE GIT REPOSITORY GIT_INTEGRATION_FOR_COCO_CLI_HANDSON
+CREATE OR REPLACE GIT REPOSITORY GIT_INTEGRATION_FOR_COCO_DESKTOP_HANDSON
   API_INTEGRATION = git_api_integration
-  ORIGIN = 'https://github.com/snow-jp-handson-org/coco-cli-handson-jp.git';
+  ORIGIN = 'https://github.com/sfc-gh-chtan/coco-desktop-handson-jp.git';
 
 -- チェックする
-ls @GIT_INTEGRATION_FOR_COCO_CLI_HANDSON/branches/main;
+ls @GIT_INTEGRATION_FOR_COCO_DESKTOP_HANDSON/branches/main;
 
 -- Githubからファイルを持ってくる
-COPY FILES INTO @SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.FILE FROM @GIT_INTEGRATION_FOR_COCO_CLI_HANDSON/branches/main/data/ PATTERN ='.*\\.csv$';
+COPY FILES INTO @SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.FILE FROM @GIT_INTEGRATION_FOR_COCO_DESKTOP_HANDSON/branches/main/data/ PATTERN ='.*\\.csv$';
 
 -- ============================================================
 -- 1. データの準備
