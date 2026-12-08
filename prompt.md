@@ -9,7 +9,7 @@
 ### 目的
 本ハンズオン用サンプルデータの初期構築タスクの実行
 
-#### 以下、ワークスペースで実行するコマンド
+#### 以下、ワークスペースで実施
 
 - 0-1. Snowflake Desktop 接続確認
 ```
@@ -29,7 +29,7 @@
 
 - 1-1. 単一テーブルの概要把握
 ```
-#SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.EC_DATA このテーブルの概要を教えて
+SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.EC_DATA このテーブルの概要を教えて
 ```
 
 - 1-2. スキーマ内オブジェクト全体の概要把握
@@ -117,7 +117,7 @@ AGENTS.mdの Before/After 比較でソフトガバナンスの効果を体感す
 
 ---
 
-## Step 4: Subagent + Swarm patternでバックグラウンド実行
+## (実施不要)Step 4: Subagent + Swarm patternでバックグラウンド実行
 
 ### 目的
 
@@ -195,6 +195,57 @@ swarm pattern を使って、#SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.MART_SALES の月�
 
 ---
 
+## Step 4: CoCo DesktopでSubAgentをバックグラウンド実行
+
+- 4-1. 利用可能なSubagentを確認
+
+```
+実行可能なSubAgentを教えてください。
+```
+
+期待される応答: このセッションで起動できる Subagent の一覧が表示されます。
+
+- 4-2. 汎用 Subagent をバックグラウンドで起動
+
+```
+general-purpose Subagent をバックグラウンドで起動して、次のタスクを実行してください。
+タスク: #SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.MART_SALES を分析対象とする Semantic View (Step 6 で使用) の設計案を提案する。
+ビジネスでよく使われそうなディメンションを 5 つ、メジャーを 5 つ、それぞれ「論理名 / 物理カラム or 計算式 / 想定される利用シーン」の3点セットで列挙してください。
+```
+期待される応答: 汎用 Subagent をバックグラウンドで起動した旨の応答が返ります。
+
+- 4-3. Custom Agent の構造を確認
+
+```
+@.cortex/agents/data-quality-checker.md を読んで、この Custom Agent について次の3点をそれぞれ1行で説明してください。
+1) 専門領域（どんなチェックをするか）
+2) 制約（使えるツール / 禁止操作）
+3) 出力フォーマット
+```
+
+期待される応答: Custom Agent の専門領域・制約・出力フォーマットを整理した解説が返ります。
+
+- 4-4. Custom Agent をバックグラウンドで起動
+
+```
+data-quality-checker Custom Agent をバックグラウンドで起動して、#SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.MART_SALES のデータ品質チェック（NULL 率・整合性・孤立レコード・異常値）を実行し、サマリレポートを返してください。
+```
+
+期待される応答: Custom Agent をバックグラウンドで起動した旨の応答が返ります。実行が完了するとデータ品質のサマリレポートが返ります。
+
+- 4-5. 複数Agentの並列実行
+
+```
+#SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.MART_SALES の月次分析レポートを作成してください。
+次の3つを並列の Subagent に分配してください。
+(A) チャネル別・カテゴリ別の売上トレンド分析
+(B) data-quality-checker による品質チェック
+(A)(B) をバックグラウンドで並列起動して、(A)(B)完了後、(C)で (A)(B) の結果を統合した改善提案
+完了は待たずにすぐ応答を返して
+```
+
+期待される応答: 複数の Subagent を並列で起動した旨の応答が返ります。各 Subagent の処理が終わると統合レポートが返ります。
+
 ## Step 5: Hooksでガバナンス
 
 ### 目的
@@ -202,7 +253,7 @@ swarm pattern を使って、#SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.MART_SALES の月�
 ハードガバナンスとしての Hooks の仕組みを理解し、Step 3 の AGENTS.md（ソフトガバナンス）と組み合わせた二重防御の設計思想を体感します。
 
 - AGENTS.md（Step 3）: お願いベース。LLM が従わなければ無視される可能性がある。
-- Hooks（Step 5）: CoCo CLI が物理的にツール呼び出しをブロックする。
+- Hooks（Step 5）: CoCoが物理的にツール呼び出しをブロックする。
 
 ### Hooks の有効化（macOS のみ）
 
