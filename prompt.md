@@ -92,7 +92,7 @@ AGENTS.mdの Before/After 比較でソフトガバナンスの効果を体感す
 
 - 3-0. 新しいセッションを作成（ここまでの文脈をリセット）
 ```
-/new
+右側のセッションパネルで新しいセッションを作成
 ```
 
 - 3-1. Before（AGENTS.mdなし）の動作確認
@@ -102,7 +102,7 @@ AGENTS.mdの Before/After 比較でソフトガバナンスの効果を体感す
 
 - 3-2. 新しいセッションを作成（文脈をリセット）
 ```
-/new
+もう一度、右側のセッションパネルで新しいセッションを作成
 ```
 
 - 3-3. AGENTS.mdの配置と内容確認
@@ -269,25 +269,25 @@ macOS の方は、`samples/settings.json` を `.cortex/` にコピーして Hook
 
 > Finder や VS Code 等の GUI でコピー＆ペーストしても OK です。
 
-新しいセッションを作成（Hooks を CoCo CLI に認識させる）
+新しいセッションを作成（Hooks を CoCo Desktop に認識させる）
 ```
-/new
+右側のセッションパネルで新しいセッションを作成
 ```
 
 コピー後、以下で配置を確認します。
 
 ```
-!ls .cortex/settings.json .cortex/hooks/
+左下の設定メニューアイコンをクリック、Settings -> Hooksを開く
 ```
 
-`settings.json` と `.cortex/hooks/` 配下の3本のスクリプトが見えていれば OK です。
+Hooksの画面にの3本のHooksが見えていれば OK です。
 
 ### プロンプト
 
 - 5-1. Hooks の構造を読み解く
 
 ```
-@samples/settings.json と @.cortex/hooks/ 配下のスクリプトを読んで、次の3点をそれぞれ1行で説明してください。
+@settings.json と @.cortex/hooks/ 配下のスクリプトを読んで、次の3点をそれぞれ1行で説明してください。
 1) どのイベント（PreToolUse / PostToolUse）で何のスクリプトを発火させているか
 2) どんなパターンを block しているか（SQL / Bash 別）
 3) AGENTS.md と Hooks の二重構造でガバナンスがどう強化されるか
@@ -317,29 +317,23 @@ LOB（営業・マーケ等）がSnowflake CoWork で自然言語分析できる
 - 6-1. Semantic Viewの作成
 ```
 #MART_SALES #CUSTOMER_REVIEWS を使って、
-SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.SNOWRETAIL_SV という名前でSemantic Viewを作成してください。また定義情報が格納したyamlファイルをsemantic_viewというフォルダ配下に、snowretail_sv.yamlという名前で出力してください。
-もし、semantic_viewフォルダがない場合は新たに作成して。
+SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.SNOWRETAIL_SV という名前でSQLのCREATE　SEMANTIC VIEWで作成してください。
 ```
 
-- 6-2. cortex reflectで検証・デプロイ
-```
-今作成したSemantic Viewをreflectして
-```
-
-- 6-3. Cortex Search Serviceの作成
+- 6-2. Cortex Search Serviceの作成
 ```
 #SNOW_RETAIL_DOCUMENTS を使って、Cortex Search Serviceを
 SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.HANDSON_DOCS_SEARCH という名前で作成して
 ```
 
-- 6-4. Semantic View + Cortex SearchをAgentに統合
+- 6-3. Semantic View + Cortex SearchをAgentに統合
 ```
 Semantic View（SNOWRETAIL_SV）とCortex Search（HANDSON_DOCS_SEARCH）を
 両方使うCortex Agentを
 SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.SNOWRETAIL_HANDSON_AGENT という名前で作成して
 ```
 
-- 6-5. Snowsight上でSI体験（質問例）
+- 6-4. Snowsight上でSI体験（質問例）
 ```
 作成したCortex Agentを使って以下の結果を取得してください。
 
@@ -404,6 +398,12 @@ SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.SNOWRETAIL_HANDSON_AGENT という名前で作�
 > - `「売上下位5商品の改善提案」セクションを追加して`
 > - `「チャネル別の構成比変化」セクションを追加して`
 
+- 7-5. [オプショナル]SkillをCatalogにPublish
+```
+Settings -> Skills -> PublishしたいSkillをクリック、右上の↑ボタンをクリック
+```
+
+期待される応答: 該当SkillがSnowsightのSkills and pluginsから確認できて、利用できます。
 ---
 
 ## Step 8: Streamlitでダッシュボード化
