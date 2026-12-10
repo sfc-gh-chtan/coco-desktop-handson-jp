@@ -405,6 +405,7 @@ Settings -> Skills -> PublishしたいSkillをクリック、右上の↑ボタ�
 ```
 
 期待される応答: 該当SkillがSnowsightのSkills and pluginsから確認できて、利用できます。
+
 ---
 
 ## Step 8: Streamlitでダッシュボード化
@@ -500,28 +501,14 @@ Plugin名は snowretail-handson で、.cortex/plugins/ 配下に作成して。
 
 期待される応答: Plugin のディレクトリ構造（`.cortex-plugin/plugin.json`、skills/、agents/、hooks/ 等）とマニフェストが自動生成されます。
 
-- 10-2. Plugin の検証
+- 10-2. Plugin の確認
 ```
-!cortex plugin validate .cortex/plugins/snowretail-handson/
-```
-
-期待される応答: マニフェストと各コンポーネント（Skills、Agents、Hooks、MCP）の検証結果が表示されます。エラーがなければ OK です。
-
-- 10-3. Plugin の再読み込み
-```
-/reload-plugins
-```
-
-期待される応答: Plugin のリストが再読み込みされること。
-
-- 10-4. Plugin の読み込み確認
-```
-/plugin list
+Settings -> Pluginsで確認
 ```
 
 期待される応答: snowretail-handson Plugin が一覧に表示され、active 状態であることが確認できます。
 
-- 10-5. Plugin の共有方法を確認
+- 10-3. Plugin の共有方法を確認
 ```
 この Plugin を Git リポジトリで共有して、チームメンバーがインストールするまでの手順を教えて
 ```
