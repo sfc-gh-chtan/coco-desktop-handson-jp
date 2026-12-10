@@ -229,9 +229,10 @@ general-purpose Subagent をバックグラウンドで起動して、次のタ�
 
 ```
 data-quality-checker Custom Agent をバックグラウンドで起動して、#SNOWRETAIL_DB.SNOWRETAIL_SCHEMA.MART_SALES のデータ品質チェック（NULL 率・整合性・孤立レコード・異常値）を実行し、サマリレポートを返してください。
+完了は待たずにすぐ応答を返して
 ```
 
-期待される応答: Custom Agent をバックグラウンドで起動した旨の応答が返ります。実行が完了するとデータ品質のサマリレポートが返ります。
+期待される応答: Custom Agent をバックグラウンドで起動した旨の応答が返ります。
 
 - 4-5. 複数Agentの並列実行
 
@@ -244,7 +245,7 @@ data-quality-checker Custom Agent をバックグラウンドで起動して、#
 完了は待たずにすぐ応答を返して
 ```
 
-期待される応答: 複数の Subagent を並列で起動した旨の応答が返ります。各 Subagent の処理が終わると統合レポートが返ります。
+期待される応答: 複数の Subagent を並列で起動した旨の応答が返ります。
 
 ## Step 5: Hooksでガバナンス
 
